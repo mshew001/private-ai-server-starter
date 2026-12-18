@@ -1,0 +1,54 @@
+# private-ai-server-starter: Ollama + Open WebUI, bound to localhost only.
+# by Minda Shewangizaw
+#
+# Start:  cp .env.example .env && docker compose up -d
+# Open:   http://localhost:3000
+
+name: private-ai-starter
+
+services:
+  ollama:
+    image: ollama/ollama:${OLLAMA_VERSION:-0.40.23}
+    container_name: starter-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - ai
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:${OPENWEBUI_VERSION:-0.14.1}
+    container_name: starter-open-webui
+    restart: unless-stopped
+    ports:
+      # localhost only. Use an SSH tunnel or a VPN to reach it from other machines.
+      - "127.0.0.1:${OPENWEBUI_PORT:-3000}:8080"
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      WEBUI_AUTH: "true"
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?set WEBUI_SECRET_KEY in .env}
+      ENABLE_SIGNUP: ${WEBUI_ENABLE_SIGNUP:-true}
+      DEFAULT_USER_ROLE: pending
+      ANONYMIZED_TELEMETRY: "false"
+      DO_NOT_TRACK: "true"
+      SCARF_NO_ANALYTICS: "true"
+    volumes:
+      - open-webui-data:/app/backend/data
+    depends_on:
+      - ollama
+    networks:
+      - ai
+
+networks:
+  ai:
+
+volumes:
+  ollama-data:
+  open-webui-data:
