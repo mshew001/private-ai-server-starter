@@ -70,3 +70,11 @@ This starter is fine for one person or a few people on one machine. For a team, 
 ## License
 
 MIT. See [LICENSE](LICENSE). NVIDIA and CUDA are trademarks of NVIDIA Corporation. This project is independent and not affiliated with NVIDIA, Ollama or Open WebUI.
+
+## More Free HPC & AI Infra Starters
+
+Other free HPC and AI infra starters from me on GitHub:
+- [slurm-docker-practice-lab](https://github.com/mshew001/slurm-docker-practice-lab): 3-node Slurm 24.11 cluster in Docker Compose for your laptop
+- [hpc-ai-infra-interview-prep](https://github.com/mshew001/hpc-ai-infra-interview-prep): 25 HPC, Slurm and GPU interview questions with full answers
+- [gpu-cluster-health-check](https://github.com/mshew001/gpu-cluster-health-check): GPU node quick check, top-10 Xid cheat sheet and starter Prometheus alerts
+All four full kits are in the [Complete HPC, GPU & Private AI Infrastructure Bundle](https://mshew001.gumroad.com/l/vilpea) for $89 ($136 if bought separately).
