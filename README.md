@@ -2,6 +2,8 @@
 
 A small, free starting point for running a private AI chat server on your own NVIDIA GPU: Ollama for the models and Open WebUI for the chat, both in Docker Compose, with the web UI bound to localhost only. It also has a preflight script that checks your GPU, driver, Docker setup and disk, and a one-page cheat sheet for estimating VRAM and concurrency.
 
+![Private AI Server Starter terminal demo](assets/demo.gif)
+
 By Minda Shewangizaw. Generic setup based on the public Ollama, Open WebUI, Docker Compose and NVIDIA Container Toolkit documentation.
 
 > Note: the Compose file was checked with `docker compose config` and the script with shellcheck and mock commands, on a machine without an NVIDIA GPU. It hasn't been run on real GPU hardware yet, so try it on a test machine first.
